@@ -1,0 +1,26 @@
+global:
+  scrape_interval: 15s
+
+rule_files:
+  # - "first_rules.yml"
+  # - "second_rules.yml"
+
+scrape_configs:
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+
+  - job_name: 'alibabacloud-events'
+    static_configs:
+      - targets: ['alibabacloud-events-exporter:9101']
+    scrape_interval: 60s
+
+  - job_name: 'ecs-events'
+    static_configs:
+      - targets: ['ecs-events-exporter:9118']
+    scrape_interval: 60s
+
+  # Optional: Add other exporters here
+  # - job_name: 'node-exporter'
+  #   static_configs:
+  #     - targets: ['node-exporter:9100']
